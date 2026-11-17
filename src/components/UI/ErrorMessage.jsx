@@ -1,10 +1,11 @@
 import Card from "./Card";
 import Button from "./Button";
+import Modal from "./Modal";
 import "./ErrorMessage.css";
 
 const ErrorMessage = (props) => {
   return (
-    <>
+    <Modal>
       <div className="backdrop" onClick={props.onConfirm} />
       <Card className="modal">
         <header className="header">
@@ -17,7 +18,7 @@ const ErrorMessage = (props) => {
           <Button onClick={props.onConfirm}>Okay</Button>
         </footer>
       </Card>
-    </>
+    </Modal>
   );
 };
 
