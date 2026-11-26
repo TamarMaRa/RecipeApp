@@ -1,16 +1,11 @@
-import { useState } from "react";
 import RecipeContext from "./recipe-Context";
-import DUMMY_RECIPES from "../data/dummyRecipes";
+import useRecipes from "../hooks/useRecipes";
 
 const RecipeProvider = ({ children }) => {
-  const [recipes, setRecipes] = useState(DUMMY_RECIPES);
-
-  const addRecipe = (newRecipe) => {
-    setRecipes((prevRecipes) => [...prevRecipes, newRecipe]);
-  };
+  const recipeData = useRecipes();
 
   return (
-    <RecipeContext.Provider value={{ recipes, addRecipe }}>
+    <RecipeContext.Provider value={recipeData}>
       {children}
     </RecipeContext.Provider>
   );

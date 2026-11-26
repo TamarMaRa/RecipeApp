@@ -1,11 +1,30 @@
+import { useContext } from "react";
+import RecipeContext from "../../store/recipe-Context";
 import Card from "../UI/Card";
 import "./RecipeItem.css";
 
 const RecipeItem = (props) => {
+  const { deleteRecipe, editRecipe } = useContext(RecipeContext);
+
+  const handleDelete = (event) => {
+    deleteRecipe(event.id);
+    console.log("deleted");
+  };
+
+  const handleEdit = (updatedData) => {
+    editRecipe(props.id, updatedData);
+  };
+
   //isEditing state
   return (
     <li>
       <Card className="recipe-item">
+        <div>
+          <button onClick={handleDelete}>Delete</button>
+          <button onClick={() => handleEdit({ name: "Updated name" })}>
+            Test edit
+          </button>
+        </div>
         <div>
           <h2 className="recipe-item-title">{props.title}</h2>
           {props.src && (
