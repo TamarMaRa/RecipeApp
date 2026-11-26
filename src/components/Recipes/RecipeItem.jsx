@@ -2,6 +2,7 @@ import Card from "../UI/Card";
 import "./RecipeItem.css";
 
 const RecipeItem = (props) => {
+  //isEditing state
   return (
     <li>
       <Card className="recipe-item">
@@ -37,6 +38,8 @@ const RecipeItem = (props) => {
         </div>
       </Card>
     </li>
+    //edit mode recipe component(recipeForm), sends the info props to form
+    //conditional rendering via isEditing
   );
 };
 

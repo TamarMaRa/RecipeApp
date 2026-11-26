@@ -1,5 +1,5 @@
 import { useState } from "react";
-import RecipeContext from "./recipe-Context ";
+import RecipeContext from "./recipe-Context";
 import DUMMY_RECIPES from "../data/dummyRecipes";
 
 const RecipeProvider = ({ children }) => {

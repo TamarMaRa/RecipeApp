@@ -4,10 +4,11 @@ import RecipeImage from "./RecipeImage";
 import RecipeInfo from "./RecipeInfo";
 import Button from "../UI/Button";
 import ErrorMessage from "../UI/ErrorMessage";
-import RecipeContext from "../../store/recipe-Context ";
+import RecipeContext from "../../store/recipe-Context";
 
 const RecipeForm = () => {
   const { addRecipe } = useContext(RecipeContext);
+  //  const [title, setTitle] = useState(props.title || "");
   const [title, setTitle] = useState("");
   const [ingredients, setIngredients] = useState([]);
   const [instructions, setInstructions] = useState([]);
