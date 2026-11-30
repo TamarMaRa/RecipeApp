@@ -11,6 +11,7 @@ const RecipesList = () => {
       {recipes.map((recipe) => (
         <RecipeItem
           key={recipe.id}
+          id={recipe.id}
           title={recipe.title}
           ingredients={recipe.ingredients}
           instructions={recipe.instructions}

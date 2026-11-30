@@ -6,9 +6,8 @@ import "./RecipeItem.css";
 const RecipeItem = (props) => {
   const { deleteRecipe, editRecipe } = useContext(RecipeContext);
 
-  const handleDelete = (event) => {
-    deleteRecipe(event.id);
-    console.log("deleted");
+  const handleDelete = () => {
+    deleteRecipe(props.id);
   };
 
   const handleEdit = (updatedData) => {
