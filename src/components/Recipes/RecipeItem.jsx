@@ -1,63 +1,73 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import RecipeContext from "../../store/recipe-Context";
 import Card from "../UI/Card";
 import "./RecipeItem.css";
+import RecipeEdit from "./RecipeEdit";
 
 const RecipeItem = (props) => {
-  const { deleteRecipe, editRecipe } = useContext(RecipeContext);
+  const { deleteRecipe } = useContext(RecipeContext);
+  const [isEditing, setIsEditing] = useState(false);
+
+  const isEditingHandler = () => {
+    setIsEditing((prev) => !prev);
+  };
 
   const handleDelete = () => {
     deleteRecipe(props.id);
   };
 
-  const handleEdit = (updatedData) => {
-    editRecipe(props.id, updatedData);
-  };
-
-  //isEditing state
   return (
     <li>
-      <Card className="recipe-item">
-        <div>
-          <button onClick={handleDelete}>Delete</button>
-          <button onClick={() => handleEdit({ name: "Updated name" })}>
-            Test edit
-          </button>
-        </div>
-        <div>
-          <h2 className="recipe-item-title">{props.title}</h2>
-          {props.src && (
-            <div className="recipe-item-image-container">
-              <img
-                src={props.src}
-                alt="recipe-image"
-                className="recipe-item-image"
-              />
-            </div>
-          )}
-          <div className="recipe-card-content">
-            <div className="recipe-card-content-item">
-              <h4>Ingredients</h4>
-              <ul>
-                {props.ingredients.map((ingredient, index) => (
-                  <li key={index}>{ingredient}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4>Instructions</h4>
-              <ol>
-                {props.instructions.map((step, index) => (
-                  <li key={index}>{step}</li>
-                ))}
-              </ol>
+      {!isEditing && (
+        <Card className="recipe-item">
+          <div>
+            <button onClick={handleDelete}>Delete</button>
+            <button onClick={isEditingHandler}>Test edit</button>
+          </div>
+          <div>
+            <h2 className="recipe-item-title">{props.title}</h2>
+            {props.src && (
+              <div className="recipe-item-image-container">
+                <img
+                  src={props.src}
+                  alt="recipe-image"
+                  className="recipe-item-image"
+                />
+              </div>
+            )}
+            <div className="recipe-card-content">
+              <div className="recipe-card-content-item">
+                <h4>Ingredients</h4>
+                <ul>
+                  {props.ingredients.map((ingredient, index) => (
+                    <li key={index}>{ingredient}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4>Instructions</h4>
+                <ol>
+                  {props.instructions.map((step, index) => (
+                    <li key={index}>{step}</li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </div>
-        </div>
-      </Card>
+        </Card>
+      )}
+      {isEditing && (
+        <ul>
+          <RecipeEdit
+            title={props.title}
+            src={props.src}
+            ingredients={props.ingredients}
+            instructions={props.instructions}
+            finishEditing={isEditingHandler}
+          />
+        </ul>
+      )}
     </li>
-    //edit mode recipe component(recipeForm), sends the info props to form
-    //conditional rendering via isEditing
   );
 };
 

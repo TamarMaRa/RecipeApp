@@ -8,7 +8,6 @@ import RecipeContext from "../../store/recipe-Context";
 
 const RecipeForm = () => {
   const { addRecipe } = useContext(RecipeContext);
-  //  const [title, setTitle] = useState(props.title || "");
   const [title, setTitle] = useState("");
   const [ingredients, setIngredients] = useState([]);
   const [instructions, setInstructions] = useState([]);

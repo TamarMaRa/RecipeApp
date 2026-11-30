@@ -1,9 +1,25 @@
+
 import { useState, useRef } from "react";
 import "./RecipeInfo.css";
 
 const RecipeInfo = (props) => {
-  const nextId = useRef(2);
-  const [items, setItems] = useState([{ id: 1, value: "" }]);
+  const nextId = useRef((props.initialValues?.length || 0) + 2);
+
+  const [items, setItems] = useState(() => {
+    const initialItems = props.initialValues || [];
+
+    return [
+      ...initialItems.map((value, index) => ({
+        id: index + 1,
+        value: value,
+      })),
+      {
+        id: initialItems.length + 1,
+        value: "",
+      },
+    ];
+  });
+
   const handleChange = (id, value) => {
     const index = items.findIndex((item) => item.id === id);
 
@@ -44,7 +60,9 @@ const RecipeInfo = (props) => {
           placeholder={`${props.placeholder} ${index + 1}`}
           value={item.value}
           className="input-info"
-          onChange={(event) => handleChange(item.id, event.target.value)}
+          onChange={(event) =>
+            handleChange(item.id, event.target.value)
+          }
         />
       ))}
     </div>

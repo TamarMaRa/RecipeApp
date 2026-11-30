@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import DUMMY_RECIPES from "../data/dummyRecipes"
+import DUMMY_RECIPES from "../data/dummyRecipes";
 
 const STORAGE_KEY = "recipes";
 
@@ -11,6 +11,7 @@ const useRecipes = () => {
   });
 
   useEffect(() => {
+    console.log("updated storage", recipes);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
   }, [recipes]);
 
