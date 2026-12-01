@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import RecipeContext from "../../store/recipe-Context";
 import RecipeImage from "../NewRecipe/RecipeImage";
@@ -6,19 +5,38 @@ import RecipeInfo from "../NewRecipe/RecipeInfo";
 import Card from "../UI/Card";
 import Button from "../UI/Button";
 import ConfirmMessage from "../UI/ConfirmMessage";
+import ErrorMessage from "../UI/ErrorMessage";
 import "./RecipeEdit.css";
 
 const RecipeEdit = (props) => {
   const { editRecipe } = useContext(RecipeContext);
 
   const [confirmEdit, setConfirmEdit] = useState(false);
+  const [error, setError] = useState(null);
 
   const [title, setTitle] = useState(props.title);
   const [ingredients, setIngredients] = useState(props.ingredients);
   const [instructions, setInstructions] = useState(props.instructions);
   const [src, setSrc] = useState(props.src || null);
 
-  const editHandler = () => {
+  const updateRecipe = () => {
+    
+    if (title.trim() === "") {
+      setError({
+        title: "Empty input field",
+        message: "Please fill out a title",
+      });
+      return;
+    }
+
+    if (ingredients.length === 0 || instructions.length === 0) {
+      setError({
+        title: "Empty input field",
+        message: "Recipe must have at least one ingredient and one instruction",
+      });
+      return;
+    }
+
     const updatedData = {
       title,
       ingredients,
@@ -43,8 +61,20 @@ const RecipeEdit = (props) => {
     props.finishEditing();
   };
 
+  const errorHandler = () => {
+    setError(null);
+  };
+
   return (
     <>
+        {error && (
+        <ErrorMessage
+          title={error.title}
+          message={error.message}
+          onConfirm={errorHandler}
+        />
+      )}
+
       {confirmEdit && (
         <ConfirmMessage
           title="You have unsaved changes"
@@ -57,8 +87,8 @@ const RecipeEdit = (props) => {
       )}
 
       <li>
-        <Card className="recipe-item">
-          <div>
+        <Card className="edit-recipe">
+          <div className="center-recipe">
             <h2>Edit Recipe</h2>
 
             <input
@@ -70,14 +100,11 @@ const RecipeEdit = (props) => {
             />
 
             <div className="edit-recipe-image-container">
-              <RecipeImage
-                file={src}
-                setFile={setSrc}
-              />
+              <RecipeImage file={src} setFile={setSrc} />
             </div>
 
-            <div className="recipe-card-content">
-              <div className="recipe-card-content-item">
+            <div className="edit-recipe-content">
+              <div className="edit-recipe-content-item">
                 <h4>Ingredients</h4>
 
                 <RecipeInfo
@@ -87,7 +114,7 @@ const RecipeEdit = (props) => {
                 />
               </div>
 
-              <div className="recipe-card-content-item">
+              <div className="edit-recipe-content-item">
                 <h4>Instructions</h4>
 
                 <RecipeInfo
@@ -97,16 +124,10 @@ const RecipeEdit = (props) => {
                 />
               </div>
             </div>
-          </div>
-
-          <div>
-            <Button onClick={editHandler}>
-              Update recipe
-            </Button>
-
-            <Button onClick={discardUpdate}>
-              Cancel
-            </Button>
+            <div className="edit-recipe-buttons">
+              <Button onClick={discardUpdate}>Discard updates</Button>
+              <Button onClick={updateRecipe}>Update recipe</Button>
+            </div>
           </div>
         </Card>
       </li>

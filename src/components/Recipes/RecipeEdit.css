@@ -1,10 +1,15 @@
-.recipe-item {
+.center-recipe {
+  text-align: center;
+}
+
+.edit-recipe {
   display: flex;
   justify-content: space-between;
   align-items: center;
   justify-content: center;
   padding: 0.5rem;
   border-radius: 10px;
+  background-color: #CBA4C2;
 }
 
 .edit-recipe-title {
@@ -16,13 +21,13 @@
   margin-bottom: 1vh;
 }
 
-.recipe-card-content {
+.edit-recipe-content {
   display: flex;
   flex-wrap: wrap;
   width: 18vw;
 }
 
-.recipe-card-content-item{
+.edit-recipe-content-item{
   flex: 1 0 40%;
 }
 
@@ -31,7 +36,13 @@
   justify-content: space-around;
 }
 
-.recipe-item-image {
+.edit-recipe-image {
   width: 13vw;
   height: 20vh;
+}
+
+.edit-recipe-buttons {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
 }
