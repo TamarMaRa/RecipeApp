@@ -2,10 +2,17 @@ import RecipeContext from "./recipe-Context";
 import useRecipes from "../hooks/useRecipes";
 
 const RecipeProvider = ({ children }) => {
-  const recipeData = useRecipes();
+  const { recipes, addRecipe, editRecipe, deleteRecipe } = useRecipes();
+
+  const recipeContext = {
+    recipes,
+    addRecipe,
+    editRecipe,
+    deleteRecipe,
+  };
 
   return (
-    <RecipeContext.Provider value={recipeData}>
+    <RecipeContext.Provider value={recipeContext}>
       {children}
     </RecipeContext.Provider>
   );

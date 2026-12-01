@@ -1,7 +1,7 @@
 import Card from "./Card";
 import Button from "./Button";
 import Modal from "./Modal";
-import "./ErrorMessage.css";
+import "./Messages.css";
 
 const ErrorMessage = (props) => {
   return (

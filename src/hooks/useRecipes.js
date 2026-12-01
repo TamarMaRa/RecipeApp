@@ -11,7 +11,6 @@ const useRecipes = () => {
   });
 
   useEffect(() => {
-    console.log("updated storage", recipes);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
   }, [recipes]);
 

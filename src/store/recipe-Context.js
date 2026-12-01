@@ -1,5 +1,10 @@
-import { createContext } from "react";
+import React from "react";
 
-const RecipeContext = createContext();
+const RecipeContext = React.createContext({
+  recipes: [],
+  addRecipe: () => {},
+  editRecipe: () => {},
+  deleteRecipe: () => {}
+});
 
 export default RecipeContext;
