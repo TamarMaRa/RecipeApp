@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useMemo } from "react";
 import RecipeContext from "../../store/recipe-Context";
 import RecipeImage from "../NewRecipe/RecipeImage";
 import RecipeInfo from "../NewRecipe/RecipeInfo";
@@ -19,8 +19,25 @@ const RecipeEdit = (props) => {
   const [instructions, setInstructions] = useState(props.instructions);
   const [src, setSrc] = useState(props.src || null);
 
+  const hasChanges = useMemo(() => {
+    return (
+      title !== props.title ||
+      JSON.stringify(ingredients) !== JSON.stringify(props.ingredients) ||
+      JSON.stringify(instructions) !== JSON.stringify(props.instructions) ||
+      src !== (props.src || null)
+    );
+  }, [
+    title,
+    ingredients,
+    instructions,
+    src,
+    props.title,
+    props.ingredients,
+    props.instructions,
+    props.src,
+  ]);
+
   const updateRecipe = () => {
-    
     if (title.trim() === "") {
       setError({
         title: "Empty input field",
@@ -53,7 +70,11 @@ const RecipeEdit = (props) => {
   };
 
   const discardUpdate = () => {
-    setConfirmEdit(true);
+    if (hasChanges) {
+      setConfirmEdit(true);
+    } else {
+      props.finishEditing();
+    }
   };
 
   const confirmDiscard = () => {
@@ -67,7 +88,7 @@ const RecipeEdit = (props) => {
 
   return (
     <>
-        {error && (
+      {error && (
         <ErrorMessage
           title={error.title}
           message={error.message}
@@ -125,7 +146,7 @@ const RecipeEdit = (props) => {
               </div>
             </div>
             <div className="edit-recipe-buttons">
-              <Button onClick={discardUpdate}>Discard updates</Button>
+              <Button onClick={discardUpdate}>Cancel</Button>
               <Button onClick={updateRecipe}>Update recipe</Button>
             </div>
           </div>

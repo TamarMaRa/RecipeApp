@@ -41,4 +41,5 @@
 .recipe-item-image {
   width: 13vw;
   height: 20vh;
+  border-radius: 8px;
 }

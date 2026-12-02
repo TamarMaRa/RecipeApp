@@ -1,11 +1,10 @@
-
 import { useContext, useState } from "react";
 import RecipeContext from "../../store/recipe-Context";
-import Card from "../UI/Card";
-import "./RecipeItem.css";
 import RecipeEdit from "./RecipeEdit";
+import Card from "../UI/Card";
 import ConfirmMessage from "../UI/ConfirmMessage";
 import Button from "../UI/Button";
+import "./RecipeItem.css";
 
 const RecipeItem = (props) => {
   const { deleteRecipe } = useContext(RecipeContext);
@@ -18,12 +17,7 @@ const RecipeItem = (props) => {
   };
 
   if (isEditing) {
-    return (
-      <RecipeEdit
-        {...props}
-        finishEditing={finishEditing}
-      />
-    );
+    return <RecipeEdit {...props} finishEditing={finishEditing} />;
   }
 
   return (
@@ -46,18 +40,11 @@ const RecipeItem = (props) => {
         <Card className="recipe-item">
           <div>
             <div className="recipe-header-container">
-              <Button onClick={() => setConfirmDelete(true)}>
-                Delete
-              </Button>
-
-              <Button onClick={() => setIsEditing(true)}>
-                Edit
-              </Button>
+              <Button onClick={() => setConfirmDelete(true)}>Delete</Button>
+              <Button onClick={() => setIsEditing(true)}>Edit</Button>
             </div>
 
-            <h2 className="recipe-item-title">
-              {props.title}
-            </h2>
+            <h2 className="recipe-item-title">{props.title}</h2>
 
             {props.src && (
               <div className="recipe-item-image-container">
@@ -68,11 +55,10 @@ const RecipeItem = (props) => {
                 />
               </div>
             )}
-
+            
             <div className="recipe-card-content">
               <div className="recipe-card-content-item">
                 <h4>Ingredients</h4>
-
                 <ul>
                   {props.ingredients.map((ingredient, index) => (
                     <li key={index}>{ingredient}</li>
@@ -82,7 +68,6 @@ const RecipeItem = (props) => {
 
               <div>
                 <h4>Instructions</h4>
-
                 <ol>
                   {props.instructions.map((step, index) => (
                     <li key={index}>{step}</li>
