@@ -1,35 +1,55 @@
-import { useState, useEffect } from "react";
+import { useReducer, useEffect } from "react";
 import DUMMY_RECIPES from "../data/dummyRecipes";
 
 const STORAGE_KEY = "recipes";
 
-const useRecipes = () => {
-  const [recipes, setRecipes] = useState(() => {
-    const savedRecipes = localStorage.getItem(STORAGE_KEY);
+const getRecipes = () => {
+  const savedRecipes = localStorage.getItem(STORAGE_KEY);
+  return savedRecipes ? JSON.parse(savedRecipes) : DUMMY_RECIPES;
+};
 
-    return savedRecipes ? JSON.parse(savedRecipes) : DUMMY_RECIPES;
-  });
+const recipesReducer = (state, action) => {
+  switch (action.type) {
+    case "ADD_RECIPE":
+      return [...state, action.recipe];
+    case "EDIT_RECIPE":
+      return state.map((recipe) =>
+        recipe.id === action.id ? { ...recipe, ...action.updatedData } : recipe,
+      );
+    case "DELETE_RECIPE":
+      return state.filter((recipe) => recipe.id !== action.id);
+    default:
+      return state;
+  }
+};
+
+const useRecipes = () => {
+  const [recipes, dispatch] = useReducer(recipesReducer, [], getRecipes);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
   }, [recipes]);
 
   const addRecipe = (newRecipe) => {
-    setRecipes((prevRecipes) => [...prevRecipes, newRecipe]);
+    dispatch({
+      type: "ADD_RECIPE",
+      recipe: newRecipe,
+    });
   };
 
   const editRecipe = (id, updatedData) => {
-    setRecipes((prevRecipes) =>
-      prevRecipes.map((recipe) =>
-        recipe.id === id ? { ...recipe, ...updatedData } : recipe,
-      ),
-    );
+    dispatch({
+      type: "EDIT_RECIPE",
+      id,
+      updatedData,
+    });
   };
 
   const deleteRecipe = (id) => {
-    setRecipes((prevRecipes) =>
-      prevRecipes.filter((recipe) => recipe.id !== id),
-    );
+    dispatch({
+      type: "DELETE_RECIPE",
+      id,
+    });
   };
 
   return {
