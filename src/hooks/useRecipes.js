@@ -11,13 +11,13 @@ const getRecipes = () => {
 const recipesReducer = (state, action) => {
   switch (action.type) {
     case "ADD_RECIPE":
-      return [...state, action.recipe];
+      return [...state, action.payload];
     case "EDIT_RECIPE":
       return state.map((recipe) =>
-        recipe.id === action.id ? { ...recipe, ...action.updatedData } : recipe,
+        recipe.id === action.payload.id ? { ...recipe, ...action.payload.updatedData } : recipe,
       );
     case "DELETE_RECIPE":
-      return state.filter((recipe) => recipe.id !== action.id);
+      return state.filter((recipe) => recipe.id !== action.payload);
     default:
       return state;
   }
@@ -33,22 +33,21 @@ const useRecipes = () => {
   const addRecipe = (newRecipe) => {
     dispatch({
       type: "ADD_RECIPE",
-      recipe: newRecipe,
+      payload: newRecipe,
     });
   };
 
   const editRecipe = (id, updatedData) => {
     dispatch({
       type: "EDIT_RECIPE",
-      id,
-      updatedData,
+      payload: { id, updatedData },
     });
   };
 
   const deleteRecipe = (id) => {
     dispatch({
       type: "DELETE_RECIPE",
-      id,
+      payload: id
     });
   };
 
